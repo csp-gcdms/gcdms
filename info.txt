@@ -1,0 +1,1055 @@
+# School Guidance Counselor and Prefect of Discipline Management System (GCDMS)
+
+A web-based student guidance, counseling, and discipline management system designed to help schools manage student records, incident reports, disciplinary cases, counseling referrals, appointments, interventions, and parent conferences in one centralized platform.
+
+---
+
+## Table of Contents
+
+1. [Project Overview](#1-project-overview)
+2. [Project Objectives](#2-project-objectives)
+3. [Key Features](#3-key-features)
+4. [User Roles and Responsibilities](#4-user-roles-and-responsibilities)
+5. [System Workflow](#5-system-workflow)
+6. [Real-Life Usage Scenarios](#6-real-life-usage-scenarios)
+7. [Technology Stack](#7-technology-stack)
+8. [System Requirements](#8-system-requirements)
+9. [Installation and Setup](#9-installation-and-setup)
+10. [Supabase Configuration](#10-supabase-configuration)
+11. [How to Use the System](#11-how-to-use-the-system)
+12. [Excel Student Import](#12-excel-student-import)
+13. [Reports and Printing](#13-reports-and-printing)
+14. [Security and Data Privacy](#14-security-and-data-privacy)
+15. [Testing and Quality Assurance](#15-testing-and-quality-assurance)
+16. [Troubleshooting](#16-troubleshooting)
+17. [Future Improvements](#17-future-improvements)
+18. [Project Structure](#18-project-structure)
+19. [License](#19-license)
+
+---
+
+# 1. Project Overview
+
+The **School Guidance Counselor and Prefect of Discipline Management System (GCDMS)** is developed to support school personnel in managing student guidance and disciplinary records efficiently.
+
+Traditional paper-based processes can make it difficult to organize student incident reports, monitor disciplinary cases, schedule counseling appointments, document interventions, and prepare reports.
+
+GCDMS provides a centralized digital platform that helps authorized school personnel record, organize, monitor, and retrieve relevant student information.
+
+The system is intended for use by:
+
+- School Administrators
+- Guidance Counselors
+- Prefects of Discipline
+- Teachers
+- School Principals
+- Registrars
+
+The system uses Supabase as its backend database and authentication service, with a web-based frontend for accessing the available modules.
+
+## 1.1 Project Purpose
+
+The primary purpose of GCDMS is to improve the management of student guidance and discipline records through:
+
+- Centralized student information management.
+- Efficient incident reporting.
+- Organized disciplinary case monitoring.
+- Confidential counseling documentation.
+- Student referral management.
+- Parent conference documentation.
+- Intervention monitoring.
+- Report generation and printing.
+- Role-based access control.
+
+---
+
+# 2. Project Objectives
+
+The project aims to achieve the following objectives:
+
+1. Provide a centralized database for student records.
+2. Allow teachers and authorized personnel to submit student incident reports.
+3. Help the Prefect of Discipline monitor and manage disciplinary cases.
+4. Enable teachers to refer students to the Guidance Office.
+5. Provide the Guidance Counselor with tools for managing appointments and counseling sessions.
+6. Maintain records of parent conferences and student interventions.
+7. Reduce repetitive manual encoding through Excel import.
+8. Generate printable student profiles and reports.
+9. Protect sensitive student information through authentication and database-level access controls.
+10. Improve coordination among school personnel.
+
+---
+
+# 3. Key Features
+
+## 3.1 Student Records Management
+
+The system provides a centralized student information module.
+
+Features include:
+
+- Add student records.
+- View student information.
+- Update student information.
+- Assign grade levels.
+- Assign sections.
+- Search and manage student records.
+- Import student records using Excel.
+- Detect duplicate student numbers during import.
+- Validate selected fields before importing.
+- Generate printable student profiles.
+
+## 3.2 Incident Reports Management
+
+Teachers and authorized personnel can document student-related incidents.
+
+Information may include:
+
+- Student involved.
+- Incident date.
+- Incident location.
+- Type of incident.
+- Description of the incident.
+- Reporting personnel.
+- Relevant observations.
+
+The incident reporting module helps establish an organized record of reported student behavior and school-related incidents.
+
+## 3.3 Disciplinary Case Management
+
+The Prefect of Discipline and other authorized personnel can manage disciplinary cases.
+
+Features include:
+
+- Create disciplinary cases.
+- Associate cases with student records.
+- Review reported incidents.
+- Record case details.
+- Monitor disciplinary proceedings.
+- Maintain case history.
+
+## 3.4 Disciplinary Actions
+
+The system provides a module for documenting disciplinary actions.
+
+Examples include:
+
+- Verbal reminders.
+- Written warnings.
+- Parent conferences.
+- Behavioral agreements.
+- Other school-approved disciplinary interventions.
+
+All disciplinary actions should follow the school's student handbook and applicable policies.
+
+## 3.5 Student Referral Management
+
+Teachers and authorized personnel can refer students to the Guidance Office.
+
+Referral information may include:
+
+- Student information.
+- Referring personnel.
+- Reason for referral.
+- Observations.
+- Referral date.
+- Relevant follow-up information.
+
+## 3.6 Counseling Appointments
+
+The Guidance Counselor can organize counseling appointments.
+
+Features include:
+
+- Schedule appointments.
+- Select students.
+- Record appointment details.
+- Monitor appointment records.
+- Manage appointment information.
+
+## 3.7 Counseling Sessions
+
+The counseling session module is intended for authorized Guidance Counselor access.
+
+It supports documentation of:
+
+- Counseling session dates.
+- Session information.
+- Relevant observations.
+- Counseling notes.
+- Follow-up recommendations.
+
+**Confidentiality is essential.** Counseling documentation must be limited to authorized personnel and handled according to school policies and applicable privacy requirements.
+
+## 3.8 Parent Conferences
+
+The system can maintain documentation of parent conferences.
+
+Information may include:
+
+- Student involved.
+- Conference date.
+- Parent or guardian attendees.
+- Concerns discussed.
+- Agreements reached.
+- Recommended follow-up actions.
+
+## 3.9 Student Interventions
+
+The intervention module helps authorized personnel document actions intended to support student improvement.
+
+Examples include:
+
+- Behavioral monitoring.
+- Counseling referrals.
+- Academic support.
+- Parent coordination.
+- Follow-up meetings.
+- Individualized intervention plans.
+
+## 3.10 Notifications
+
+The notification module supports user-specific notifications, subject to the configured database permissions.
+
+## 3.11 Audit Logs
+
+The system includes an audit log module for authorized administrative review of relevant recorded activities.
+
+## 3.12 Printable Reports
+
+The frontend supports browser-based printing for available reports and student profiles.
+
+Users can choose **Save as PDF** in the browser's print dialog to create PDF copies.
+
+---
+
+# 4. User Roles and Responsibilities
+
+The system uses role-based access controls to determine which modules and records a user may access.
+
+The actual permissions are enforced by Supabase Row Level Security (RLS) policies, not merely by frontend navigation.
+
+| User Role | Main Responsibilities |
+|---|---|
+| Administrator | Manage authorized users, student records, and administrative data |
+| Guidance Counselor | Manage referrals, appointments, counseling sessions, and interventions |
+| Prefect of Discipline | Review incidents, manage disciplinary cases, and document disciplinary actions |
+| Teacher | Submit incident reports and student referrals |
+| Principal | Access records permitted by school policy and database permissions |
+| Registrar | Maintain student records, grade levels, and sections |
+
+## 4.1 Administrator
+
+The Administrator oversees the system and its authorized administrative operations.
+
+Typical responsibilities:
+
+- Manage user accounts and roles.
+- Maintain student information.
+- Manage grade levels and sections.
+- Maintain violation categories.
+- Review permitted system records.
+- Monitor audit logs.
+
+## 4.2 Guidance Counselor
+
+The Guidance Counselor manages student guidance and counseling activities.
+
+Typical responsibilities:
+
+- Review student referrals.
+- Schedule counseling appointments.
+- Document counseling sessions.
+- Maintain appropriate intervention records.
+- Coordinate with teachers and parents when necessary.
+
+## 4.3 Prefect of Discipline
+
+The Prefect manages the school's disciplinary processes.
+
+Typical responsibilities:
+
+- Review incident reports.
+- Investigate reported incidents.
+- Create disciplinary cases.
+- Document disciplinary actions.
+- Coordinate parent conferences.
+- Monitor student disciplinary records.
+
+## 4.4 Teacher
+
+Teachers help identify and report student-related concerns.
+
+Typical responsibilities:
+
+- Submit incident reports.
+- Refer students to the Guidance Office.
+- Provide relevant observations.
+- Coordinate with authorized school personnel.
+
+## 4.5 Principal
+
+The Principal provides school-level oversight according to assigned permissions.
+
+Typical responsibilities:
+
+- Review authorized reports.
+- Monitor relevant school cases.
+- Support coordination among school personnel.
+- Review information needed for administrative decisions.
+
+## 4.6 Registrar
+
+The Registrar maintains student information.
+
+Typical responsibilities:
+
+- Add and update student records.
+- Assign grade levels and sections.
+- Import student information.
+- Review student profile information.
+
+---
+
+# 5. System Workflow
+
+The system supports coordination among teachers, the Prefect of Discipline, and the Guidance Counselor.
+
+A typical workflow is:
+
+1. A teacher reports a student incident.
+2. The Prefect of Discipline reviews the report.
+3. The Prefect determines whether a disciplinary case should be created.
+4. Appropriate disciplinary actions are documented.
+5. Parents or guardians may be invited for a conference.
+6. The student may be referred to the Guidance Office when appropriate.
+7. The Guidance Counselor schedules and conducts counseling.
+8. Appropriate interventions and follow-up activities are documented.
+9. Authorized school personnel monitor the student's progress.
+
+This workflow is illustrative. Actual school procedures and permissions should follow the institution's approved policies.
+
+---
+
+# 6. Real-Life Usage Scenarios
+
+The following examples demonstrate how different school personnel can use GCDMS.
+
+All examples are fictional and should be used for training and system testing.
+
+## Scenario 1: Teacher Reports a Bullying Incident
+
+**User:** Teacher
+
+**Situation:** A Grade 8 student reports being bullied by another student.
+
+### Steps
+
+1. The teacher signs in to the system.
+2. Opens the Incident Reports module.
+3. Clicks the Add Incident option.
+4. Selects the student involved using the student dropdown.
+5. Selects the appropriate incident category.
+6. Enters the incident date and location.
+7. Describes the incident based on available information.
+8. Submits the report.
+
+### Expected Result
+
+The incident is recorded and made available to authorized personnel according to the database access policies.
+
+## Scenario 2: Prefect Reviews a Reported Incident
+
+**User:** Prefect of Discipline
+
+**Situation:** The Prefect receives an incident report involving a student who allegedly bullied a classmate.
+
+### Steps
+
+1. The Prefect signs in.
+2. Opens Incident Reports.
+3. Reviews the incident details.
+4. Conducts the appropriate investigation.
+5. Opens Disciplinary Cases.
+6. Creates a case if appropriate.
+7. Records the relevant disciplinary action.
+8. Saves the information.
+
+### Expected Result
+
+The incident can be tracked through the school's disciplinary process.
+
+## Scenario 3: Teacher Refers a Student to the Guidance Office
+
+**User:** Teacher
+
+**Situation:** A student frequently misses classes and appears emotionally distressed.
+
+### Steps
+
+1. The teacher signs in.
+2. Opens Student Referrals.
+3. Clicks Add Referral.
+4. Selects the student.
+5. Chooses the appropriate reason for referral.
+6. Describes relevant observations.
+7. Submits the referral.
+
+### Expected Result
+
+The Guidance Counselor can review the referral, subject to the configured access policies.
+
+## Scenario 4: Guidance Counselor Conducts a Counseling Session
+
+**User:** Guidance Counselor
+
+**Situation:** A referred student attends a private counseling session.
+
+### Steps
+
+1. The Guidance Counselor signs in.
+2. Opens Counseling Appointments.
+3. Reviews the referral.
+4. Schedules an appointment.
+5. Opens Counseling Sessions.
+6. Records the necessary session information.
+7. Saves the counseling documentation.
+
+### Expected Result
+
+The counseling activity is documented in the restricted counseling module.
+
+**Important:** Counseling records should not be exposed to unauthorized users. The school must verify database-level access restrictions before using real confidential records.
+
+## Scenario 5: School Conducts a Parent Conference
+
+**User:** Prefect of Discipline or Guidance Counselor
+
+**Situation:** Parents are invited to discuss repeated student misconduct.
+
+### Steps
+
+1. The authorized user opens Parent Conferences.
+2. Selects the student.
+3. Enters the conference date.
+4. Records the participants.
+5. Documents the concerns discussed.
+6. Records the agreements and recommended actions.
+7. Saves the conference record.
+
+### Expected Result
+
+The school maintains a record of parent communication and agreed follow-up actions.
+
+## Scenario 6: Registrar Imports Student Records Using Excel
+
+**User:** Registrar or Administrator
+
+**Situation:** The school needs to encode 300 newly enrolled students.
+
+### Steps
+
+1. Prepare the Excel file using the required student fields.
+2. Open the Students module.
+3. Select the Excel import option.
+4. Upload the file.
+5. Review the preview.
+6. Check duplicate student numbers and validation warnings.
+7. Choose whether matching existing records should be updated or skipped.
+8. Review the import information.
+9. Proceed with the import.
+
+### Expected Result
+
+Student records can be imported with validation and duplicate checks, reducing repetitive manual encoding.
+
+---
+
+# 7. Technology Stack
+
+The project uses the following technologies:
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Frontend structure |
+| CSS3 | User interface styling |
+| JavaScript | Frontend functionality |
+| Supabase | Backend platform |
+| PostgreSQL | Relational database |
+| Supabase Auth | User authentication |
+| Supabase RLS | Database access control |
+| Excel-compatible import | Student data import |
+| Browser Print | Printable reports and PDF output |
+
+---
+
+# 8. System Requirements
+
+Before installing the system, ensure that the following are available:
+
+- A modern web browser such as Google Chrome, Microsoft Edge, or Firefox.
+- Visual Studio Code or another code editor.
+- Visual Studio Code Live Server extension, or another local HTTP server.
+- A Supabase project.
+- A valid Supabase project URL.
+- A Supabase anon/publishable key.
+- Authorized user accounts with appropriate roles.
+
+An internet connection is required for the frontend to communicate with the hosted Supabase backend.
+
+---
+
+# 9. Installation and Setup
+
+## Step 1: Download the Project
+
+Download the project ZIP file from the project's release or repository.
+
+Extract the contents into a local folder.
+
+## Step 2: Open the Project
+
+Open Visual Studio Code.
+
+Select:
+
+`File → Open Folder`
+
+Choose the extracted project folder:
+
+`school-guidance-discipline-frontend`
+
+## Step 3: Review the Project Files
+
+The main files include:
+
+- `index.html`
+- `styles.css`
+- `app.js`
+- `config.js`
+- `README.md`
+- `SECURITY-REVIEW.md`
+
+## Step 4: Configure Supabase
+
+Open `config.js`.
+
+Enter the Supabase project URL and the appropriate public anon/publishable key.
+
+Do not place a Supabase service-role key or database password in frontend code.
+
+## Step 5: Run the Application
+
+In Visual Studio Code:
+
+1. Install the Live Server extension if it is not already installed.
+2. Open `index.html`.
+3. Right-click the file.
+4. Select **Open with Live Server**.
+
+The application should open in your default browser.
+
+## Step 6: Sign In
+
+Use an existing authorized Supabase Authentication account.
+
+The user's assigned role determines the modules and actions available in the frontend, while database RLS policies enforce actual data access.
+
+---
+
+# 10. Supabase Configuration
+
+Supabase serves as the backend platform for GCDMS.
+
+The project uses:
+
+- Supabase Database
+- Supabase Authentication
+- PostgreSQL
+- Row Level Security (RLS)
+
+## 10.1 Database
+
+The database stores student and school-related information, including:
+
+- Student records.
+- User profiles.
+- Grade levels.
+- Sections.
+- Violation categories.
+- Incident reports.
+- Disciplinary cases.
+- Disciplinary actions.
+- Student referrals.
+- Counseling appointments.
+- Counseling sessions.
+- Parent conferences.
+- Student interventions.
+- Notifications.
+- Audit logs.
+
+## 10.2 Authentication
+
+Users authenticate using their registered Supabase accounts.
+
+Each user should have an appropriate profile and role assignment.
+
+## 10.3 Row Level Security
+
+RLS is used to restrict access to database records.
+
+The database policies should determine:
+
+- Who can view records.
+- Who can create records.
+- Who can update records.
+- Who can delete records.
+- Which records a user is permitted to access.
+
+The frontend does not replace database security.
+
+**Important:** Before deployment, review the actual policies and test them using separate accounts for every role.
+
+---
+
+# 11. How to Use the System
+
+## 11.1 Starting the Application
+
+1. Open the application in your browser.
+2. Enter your registered login credentials.
+3. Sign in.
+4. Review the dashboard.
+5. Open the module appropriate to your assigned responsibilities.
+
+## 11.2 Managing Students
+
+1. Open Students.
+2. Select Add Student to create a record.
+3. Enter the required information.
+4. Select the appropriate grade level and section.
+5. Save the record.
+6. Search for students when needed.
+7. Open a student profile to review available information.
+
+## 11.3 Creating an Incident Report
+
+1. Open Incident Reports.
+2. Select Add Incident.
+3. Choose the student.
+4. Enter the incident details.
+5. Review the information.
+6. Submit the report.
+
+## 11.4 Managing Disciplinary Cases
+
+1. Sign in using an authorized Prefect or Administrator account.
+2. Open Disciplinary Cases.
+3. Review available reports and cases.
+4. Create a case when appropriate.
+5. Record the relevant details.
+6. Save the case.
+
+## 11.5 Managing Referrals
+
+1. Open Student Referrals using an authorized account.
+2. Select Add Referral.
+3. Select the student.
+4. Enter the reason for referral.
+5. Record relevant observations.
+6. Submit the referral.
+
+## 11.6 Managing Counseling Appointments
+
+1. Sign in as Guidance Counselor.
+2. Open Counseling Appointments.
+3. Create or update an appointment.
+4. Select the student.
+5. Enter the appointment details.
+6. Save the appointment.
+
+## 11.7 Recording Counseling Sessions
+
+1. Sign in as Guidance Counselor.
+2. Open Counseling Sessions.
+3. Select the appropriate appointment or student.
+4. Record the necessary counseling information.
+5. Review the entry.
+6. Save the session record.
+
+Always follow the school's confidentiality and documentation policies.
+
+## 11.8 Managing Parent Conferences
+
+1. Open Parent Conferences using an authorized account.
+2. Select the student.
+3. Enter the conference information.
+4. Record attendees and relevant discussion details.
+5. Save the record.
+
+## 11.9 Managing Interventions
+
+1. Open Student Interventions.
+2. Select the student.
+3. Enter the intervention details.
+4. Record the expected outcome and follow-up information.
+5. Save the intervention.
+
+---
+
+# 12. Excel Student Import
+
+The upgraded frontend includes an Excel import workflow with validation and duplicate detection.
+
+The import process is intended to reduce manual student encoding.
+
+## 12.1 Import Process
+
+1. Prepare the student Excel file.
+2. Open the Students module.
+3. Select the import option.
+4. Upload the file.
+5. Review the available preview.
+6. Check the validation warnings.
+7. Review duplicate student numbers.
+8. Choose the appropriate update or skip option for matching records.
+9. Proceed with the import.
+
+## 12.2 Validation
+
+The frontend checks for issues such as:
+
+- Missing required fields.
+- Duplicate student numbers within the uploaded file.
+- Existing student numbers in the database.
+- Invalid selected values.
+- Incorrectly formatted UUID references for applicable fields.
+
+## 12.3 Important Reminders
+
+- Always keep a backup of the original Excel file.
+- Verify student numbers before importing.
+- Check grade levels and sections.
+- Review duplicate records carefully.
+- Test imports using sample records first.
+- Confirm that imported records appear correctly in the database.
+
+The exact column names and required fields should be checked against the current student table and import implementation.
+
+---
+
+# 13. Reports and Printing
+
+The frontend supports printable student profiles and browser-based printing for available modules.
+
+## 13.1 Printing a Student Profile
+
+1. Open Students.
+2. Search for the student.
+3. Open the student profile.
+4. Select the print option, if available.
+5. Review the print preview.
+6. Choose a printer or select Save as PDF.
+
+## 13.2 Saving Reports as PDF
+
+The system uses the browser's print functionality.
+
+To save a report:
+
+1. Open the report or profile.
+2. Select Print.
+3. Choose **Save as PDF** as the destination.
+4. Select the required page settings.
+5. Save the PDF file.
+
+**Note:** This is browser-based PDF output, not a separate server-side PDF generation service.
+
+Only print or distribute records when authorized to do so.
+
+---
+
+# 14. Security and Data Privacy
+
+Student information, disciplinary records, and counseling documentation are sensitive.
+
+GCDMS must be used responsibly and in accordance with applicable school policies and privacy requirements.
+
+## 14.1 Authentication
+
+Users should access the system using their own authorized accounts.
+
+Shared accounts should be avoided.
+
+## 14.2 Role-Based Access
+
+Each user should receive only the permissions necessary for their responsibilities.
+
+## 14.3 Row Level Security
+
+Supabase RLS policies provide database-level protection.
+
+Frontend menu visibility is only a usability feature. It is not a substitute for RLS.
+
+## 14.4 Counseling Confidentiality
+
+Counseling sessions and notes require special protection.
+
+Before production deployment:
+
+- Verify who can read counseling sessions.
+- Verify who can create and update counseling records.
+- Verify whether administrators are permitted to access counseling notes under school policy.
+- Ensure unauthorized roles cannot retrieve confidential information through direct database requests.
+- Avoid placing unnecessary sensitive information in notifications or general incident descriptions.
+
+## 14.5 Protect Credentials
+
+Never commit the following to a public GitHub repository:
+
+- Supabase service-role keys.
+- Database passwords.
+- Private API keys.
+- User passwords.
+- Student personal information.
+- Confidential counseling notes.
+- Production database exports.
+
+The public anon/publishable key may be used in frontend applications when the database is correctly secured with RLS and appropriate grants.
+
+## 14.6 Data Privacy
+
+Before deployment, the school should establish:
+
+- Who is responsible for student information.
+- Which staff members may access each record category.
+- How long records should be retained.
+- How information may be disclosed.
+- How backups are secured.
+- How data breaches or unauthorized access are handled.
+
+---
+
+# 15. Testing and Quality Assurance
+
+Before using real student records, test the application with sample data and separate user accounts.
+
+## 15.1 Role-Based Testing
+
+| Role | Testing Activity |
+|---|---|
+| Administrator | Test permitted administrative operations |
+| Guidance Counselor | Test referrals, appointments, sessions, and interventions |
+| Prefect | Test incident review, disciplinary cases, and actions |
+| Teacher | Test incident reporting and student referrals |
+| Principal | Test permitted viewing and reporting access |
+| Registrar | Test student management and Excel import |
+
+## 15.2 Suggested Practice Exercise
+
+Use a fictional Grade 8 student and the following sample information.
+
+| Field | Sample Information |
+|---|---|
+| Student | Existing test student |
+| Grade Level | Grade 8 |
+| Incident | Disruptive behavior |
+| Location | School hallway |
+| Description | Student was involved in a verbal disagreement |
+| Referral Reason | Behavioral concern |
+| Intervention | Counseling and behavior monitoring |
+
+### Practice Checklist
+
+- [ ] Sign in as Teacher and submit an incident report.
+- [ ] Sign in as Prefect and review the report.
+- [ ] Create a disciplinary case.
+- [ ] Record an appropriate disciplinary action.
+- [ ] Create a student referral.
+- [ ] Sign in as Guidance Counselor and review the referral.
+- [ ] Schedule a counseling appointment.
+- [ ] Document a sample counseling session.
+- [ ] Print a student profile or report.
+
+## 15.3 Security Testing
+
+The project includes a `SECURITY-REVIEW.md` file containing a more detailed review and role-based testing guide.
+
+Test the following:
+
+- Can teachers access only the records permitted by policy?
+- Can a teacher create an incident report under their own account?
+- Can a user spoof another person's `reported_by` value?
+- Can a user spoof another person's `referred_by` value?
+- Can a Prefect access confidential counseling notes?
+- Can a Registrar access disciplinary records?
+- Can a user access another user's notifications?
+- Can unauthorized users modify student records?
+- Can users access restricted records through direct Supabase API requests?
+
+Expected outcomes must be determined by the approved school access policy and actual RLS configuration.
+
+**Testing status:** A static review of database policy definitions is not the same as successful runtime security testing. Use separate accounts for each role and verify the actual results before production use.
+
+---
+
+# 16. Troubleshooting
+
+## Problem: The application does not connect to Supabase
+
+Possible causes:
+
+- Incorrect Supabase URL.
+- Incorrect anon/publishable key.
+- Internet connection problem.
+- Incorrect project configuration.
+
+**Solution:** Review `config.js` and confirm the Supabase project details.
+
+## Problem: Login is unsuccessful
+
+Possible causes:
+
+- Incorrect email or password.
+- User account does not exist.
+- Account is inactive.
+- Authentication configuration issue.
+
+**Solution:** Verify the account in Supabase Authentication.
+
+## Problem: A module is not visible
+
+Possible causes:
+
+- The user has a different role.
+- The frontend hides modules based on role.
+- The account profile is missing or inactive.
+
+**Solution:** Verify the user's profile and assigned role.
+
+## Problem: Data cannot be saved
+
+Possible causes:
+
+- Missing required fields.
+- Invalid foreign key.
+- Incorrect data type.
+- RLS policy restriction.
+- Database constraint violation.
+
+**Solution:** Check the form inputs and browser console. Review the relevant Supabase database policy and error message.
+
+## Problem: Excel import fails
+
+Possible causes:
+
+- Incorrect column names.
+- Missing required values.
+- Duplicate student numbers.
+- Invalid grade or section references.
+- Unsupported spreadsheet format.
+
+**Solution:** Review the file structure, validation warnings, and database constraints.
+
+## Problem: Counseling records are inaccessible
+
+Possible causes:
+
+- The user is not assigned the Guidance Counselor role.
+- The database RLS policy restricts access.
+- The user profile is inactive.
+
+**Solution:** Verify the assigned role and the relevant counseling table policies. Do not weaken confidentiality policies simply to make the records visible.
+
+---
+
+# 17. Future Improvements
+
+Possible future enhancements include:
+
+1. Dashboard analytics for student incidents and disciplinary cases.
+2. Advanced search and filtering.
+3. Automated email notifications.
+4. Parent and guardian communication portal.
+5. Counseling appointment reminders.
+6. Intervention progress monitoring.
+7. More comprehensive PDF report templates.
+8. Bulk student import with downloadable error reports.
+9. Case status tracking and workflow automation.
+10. Secure backup and recovery procedures.
+11. More comprehensive audit logging.
+12. Mobile-responsive improvements.
+13. Data visualization for school-level reporting.
+14. Configurable school-year management.
+15. Additional security and accessibility testing.
+
+These improvements can be introduced incrementally based on school requirements.
+
+---
+
+# 18. Project Structure
+
+The frontend project contains the following files:
+
+```text
+school-guidance-discipline-frontend/
+│
+├── index.html
+├── styles.css
+├── app.js
+├── config.js
+├── README.md
+├── SECURITY-REVIEW.md
+└── .gitignore
+```
+
+| File | Description |
+|---|---|
+| `index.html` | Main application page |
+| `styles.css` | Application design and styling |
+| `app.js` | Frontend application logic |
+| `config.js` | Supabase connection configuration |
+| `README.md` | Project documentation |
+| `SECURITY-REVIEW.md` | Security review and testing guide |
+| `.gitignore` | Files excluded from Git tracking |
+
+---
+
+# 19. Deployment Recommendations
+
+Before deploying GCDMS for actual school use:
+
+1. Verify all database tables and relationships.
+2. Review all RLS policies and database grants.
+3. Verify security helper functions and their execution permissions.
+4. Test every role using separate accounts.
+5. Confirm counseling confidentiality requirements.
+6. Test student imports using sample data.
+7. Verify printable reports.
+8. Set up database backups.
+9. Use HTTPS for the deployed frontend.
+10. Remove all test student records before production use, where appropriate.
+11. Train school personnel.
+12. Obtain school approval for the system's data handling and access policies.
+
+A successful frontend installation does not automatically mean the system is production-ready. Database security, privacy, and operational testing must also be completed.
+
+---
+
+# 20. License
+
+Add the license selected by the project owner before distributing or publishing the software.
+
+If this project is intended for school or institutional use, ensure that the license and any third-party dependencies permit the intended use.
+
+---
+
+## Conclusion
+
+The School Guidance Counselor and Prefect of Discipline Management System aims to make student guidance and discipline management more organized, accessible, and efficient.
+
+By bringing student records, incident reporting, disciplinary case management, counseling, referrals, parent conferences, and interventions into one platform, GCDMS can help school personnel coordinate their responsibilities and maintain better documentation.
+
+The system should always be implemented with appropriate access controls, confidentiality safeguards, and school-approved procedures.
+
+**GCDMS — Supporting a more organized, responsive, and student-centered school guidance and discipline process.**
